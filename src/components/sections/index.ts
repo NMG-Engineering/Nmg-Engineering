@@ -1,0 +1,14 @@
+export { Hero } from "./hero";
+export { ServiceCard } from "./service-card";
+export { ServiceHighlights } from "./service-highlights";
+export { AboutSection } from "./about-section";
+export { CoreServices } from "./core-services";
+export { SolarCalculator } from "./solar-calculator";
+export { WhyChoose } from "./why-choose";
+export { FeaturedProjects } from "./featured-projects";
+export { WorkingProcess } from "./working-process";
+export { AmcSpotlight } from "./amc-spotlight";
+export { ProductsSection } from "./products-section";
+export { TestimonialsSection } from "./testimonials-section";
+export { FaqsSection } from "./faqs-section";
+export { ContactCta } from "./contact-cta";
