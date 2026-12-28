@@ -16,7 +16,7 @@ Execute these five stages in order on launch day.
 1. **Create a Production Supabase Project:**
    - Sign in to Supabase, click **New Project**, choose the nearest region (e.g., `ap-south-1` Mumbai), and store the database password securely.
    - Copy **Project URL** (`NEXT_PUBLIC_SUPABASE_URL`), **anon public key** (`NEXT_PUBLIC_SUPABASE_ANON_KEY`), and **service_role secret key** (`SUPABASE_SERVICE_ROLE_KEY`).
-2. **Run All 7 Idempotent Migrations in Order (SQL Editor):**
+2. **Run All 8 Idempotent Migrations in Order (SQL Editor):**
    1. `supabase/migrations/0001_initial_schema.sql` — creates all 10 tables, `public.is_admin()`, RLS policies, `updated_at` triggers, indexes, and seeds `site_settings` (including `company_stats` with `all_verified: false`).
    2. `supabase/migrations/0002_seed_services.sql` — seeds all 8 confirmed services.
    3. `supabase/migrations/0003_storage_buckets.sql` — creates `project-images` and `product-images` public buckets with admin-only write RLS and 5 MB image type validation.
@@ -24,6 +24,7 @@ Execute these five stages in order on launch day.
    5. `supabase/migrations/0005_integrity_gate.sql` — adds `projects.is_verified` and backfills `company_stats` if upgrading an existing database.
    6. `supabase/migrations/0006_resources.sql` — creates `public.resources` table, RLS policies, and the `company-resources` PDF bucket.
    7. `supabase/migrations/0007_real_projects.sql` — syncs official legal name (`NMG Engineering Solution Pvt. Ltd.`) & address (`Lalbandi-07, Sarlahi, Nepal`), ensures Services 7 & 8, and inserts all 10 verified real projects.
+   8. `supabase/migrations/0008_service_role_grants.sql` — ensures explicit `service_role` table, sequence, and function privileges across `public`.
 3. **Create the Initial Admin User & Promote to `admin`:**
    - Open **Authentication -> Users -> Invite User** (or **Add User**) and create the owner's administrator account using the company email.
    - Copy the created user's UUID from **Authentication -> Users** and run in **SQL Editor**:
