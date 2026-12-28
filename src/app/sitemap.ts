@@ -1,7 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
 import type { MetadataRoute } from "next";
+import { CONFIRMED_PROJECTS } from "@/lib/data/confirmed-projects";
 import { CONFIRMED_SERVICES } from "@/lib/data/confirmed-services";
 import { SITE_CONFIG } from "@/lib/seo/site";
+
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_CONFIG.canonicalUrl.replace(/\/$/, "");
@@ -26,17 +29,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "" ? 1 : 0.8,
   }));
 
+  const fallbackServices: MetadataRoute.Sitemap = CONFIRMED_SERVICES.map((s) => ({
+    url: `${baseUrl}/services/${s.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
+  const fallbackProjects: MetadataRoute.Sitemap = CONFIRMED_PROJECTS.map((p) => ({
+    url: `${baseUrl}/projects/${p.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseAnonKey) {
-    const fallbackServices: MetadataRoute.Sitemap = CONFIRMED_SERVICES.map((s) => ({
-      url: `${baseUrl}/services/${s.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    }));
-    return [...staticEntries, ...fallbackServices];
+    return [...staticEntries, ...fallbackServices, ...fallbackProjects];
   }
 
   try {
@@ -74,11 +85,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     }));
 
-    const projectEntries: MetadataRoute.Sitemap = (projectsRes.data ?? []).map((row) => ({
+    const projectEntries: MetadataRoute.Sitemap = (
+      Array.isArray(projectsRes.data) && projectsRes.data.length > 0
+        ? projectsRes.data
+        : CONFIRMED_PROJECTS.map((p) => ({ slug: p.slug, updated_at: null }))
+    ).map((row) => ({
       url: `${baseUrl}/projects/${row.slug}`,
       lastModified: row.updated_at ? new Date(row.updated_at) : now,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
     }));
 
     const productEntries: MetadataRoute.Sitemap = (productsRes.data ?? []).map((row) => ({

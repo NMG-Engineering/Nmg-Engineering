@@ -25,8 +25,9 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const defaultDescription = `${SITE_CONFIG.legalName} — Solar panel supply, installation, maintenance, electrical works, and solar water pumping in ${SITE_CONFIG.location}.`;
+const defaultDescription = `${SITE_CONFIG.legalName} — Solar panel supply, hybrid & on-grid solar installation, maintenance, electrical works, solar water pumping, backup power systems, and energy audits from ${SITE_CONFIG.location} across all 77 districts of Nepal.`;
 const defaultOgImage = new URL("/opengraph-image.png", SITE_CONFIG.canonicalUrl).toString();
+const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.canonicalUrl),
@@ -36,6 +37,28 @@ export const metadata: Metadata = {
   },
   description: defaultDescription,
   keywords: [...SITE_CONFIG.keywords],
+  authors: [{ name: SITE_CONFIG.legalName, url: SITE_CONFIG.canonicalUrl }],
+  creator: SITE_CONFIG.legalName,
+  publisher: SITE_CONFIG.legalName,
+  category: "Renewable Energy & Electrical Engineering",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  ...(googleSiteVerification
+    ? {
+        verification: {
+          google: googleSiteVerification,
+        },
+      }
+    : {}),
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32" },

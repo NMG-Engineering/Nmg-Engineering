@@ -1,0 +1,40 @@
+# NMG Engineering Solution Pvt. Ltd. (`NMG Engineering`)
+
+> Clean Energy... Brighter Tomorrow. Engineering-first solar PV, backup power, solar water pumping, and electrical solutions across all 77 districts of Nepal.
+
+- **Legal Name:** NMG Engineering Solution Pvt. Ltd.
+- **Short Name:** NMG Engineering
+- **Headquarters:** Lalbandi-07, Sarlahi, Nepal
+- **Phone / WhatsApp:** +977 9844377399
+- **Email:** nmgengineeringsolution@gmail.com
+- **Canonical Website:** https://nmgsolutions.org.np
+- **Co-Founders:**
+  - Er. Pushparaj Kandel (Co-Founder, Electrical and Electronics Engineer, KU2021)
+  - Er. Nitesh Kumar Mandal (Co-Founder, Electrical and Electronics Engineer, KU2021)
+
+## Core Services (8)
+1. [Solar Panel Supply & Delivery](https://nmgsolutions.org.np/services/solar-panel-supply)
+2. [Solar System Installation](https://nmgsolutions.org.np/services/solar-system-installation)
+3. [Solar System Maintenance & Servicing](https://nmgsolutions.org.np/services/solar-system-maintenance)
+4. [Electrical Installation](https://nmgsolutions.org.np/services/electrical-installation)
+5. [Electrical Maintenance](https://nmgsolutions.org.np/services/electrical-maintenance)
+6. [Solar Water Pumping](https://nmgsolutions.org.np/services/solar-water-pumping)
+7. [Backup Power Systems](https://nmgsolutions.org.np/services/backup-power-systems)
+8. [Energy Audit & Efficiency Services](https://nmgsolutions.org.np/services/energy-audit-services)
+
+## Verified Projects (10)
+- **30 KW Hybrid System** — Kaudena Samudayak Hospital (`3x 10KW Hybrid Inverter, 49x 615WP Solar Panel, 6x 100AH 52V Lithium Ions Battery`)
+- **20 KW Hybrid System** — Kaudena Municipality Office (`3x 6KW Hybrid Inverter, 24x 200AH Tall Tubular Battery, 46x 440WP Solar Panel`)
+- **6 KW Hybrid System** — Radio Bandhan, Godaita (`1x 6KW Hybrid Inverter, 8x 200AH Tall Tubular Battery, 6x 440WP Solar Panel`)
+- **8 KW Hybrid System** — Hariwon Media, Godaita (`1x 8KW Hybrid Inverter, 8x 200AH Tall Tubular Battery, 18x 440WP Solar Panel`)
+- **8 KW Hybrid System** — Mathyani Rural Municipality, Dhanusha (`1x 8KW Hybrid Inverter, 8x 200AH Tall Tubular Battery, 18x 440WP Solar Panel`)
+- **6 KW Hybrid System** — Shree Mahendra Ratan Jaggarnath Laxmuniya Namuna Bidhalaya, Sarlahi (`1x 6KW Hybrid Inverter, 8x 200AH Tall Tubular Battery, 6x 440WP Solar Panel`)
+- **25 KW On-Grid Solar System** — Hotel Lumbini (`Installation Only Project`)
+- **Solar Drinking Water Project** — Community solar-powered drinking water infrastructure
+- **Solar Irrigation Project** — Agricultural solar water pumping and irrigation system
+- **Centralized Solar Street Light** — Malangwa-Bishnupur, Sarlahi municipal solar street lighting infrastructure
+
+## Primary Actions
+- [Request a Quotation](https://nmgsolutions.org.np/request-quotation)
+- [About NMG Engineering](https://nmgsolutions.org.np/about)
+- [Full Projects Portfolio](https://nmgsolutions.org.np/projects)

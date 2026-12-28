@@ -13,10 +13,13 @@ import {
   WhyChoose,
   WorkingProcess,
 } from "@/components/sections";
+import { JsonLd } from "@/components/seo/json-ld";
 import { SectionDivider } from "@/components/ui/section-divider";
 import { CONFIRMED_PROJECTS } from "@/lib/data/confirmed-projects";
+import { DEFAULT_FAQS } from "@/lib/data/default-faqs";
 import { isStrictProductionGate } from "@/lib/content-verification";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { buildFaqSchema } from "@/lib/seo/structured-data";
 import {
   getApprovedHomeTestimonials,
   getPublicHomeData,
@@ -24,6 +27,10 @@ import {
 } from "@/lib/supabase/queries";
 
 export const metadata = buildMetadata({
+  absoluteTitle:
+    "NMG Engineering | Best Solar Panel Installer, Supplier & Electrical Contractor in Nepal",
+  description:
+    "NMG Engineering Solution Pvt. Ltd. — Trusted solar panel supplier, hybrid & on-grid solar system installer, solar water pumping, backup power, energy audit & electrical maintenance across Lalbandi-07, Sarlahi and all 77 districts of Nepal.",
   path: "/",
 });
 
@@ -58,6 +65,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
   return (
     <>
+      <JsonLd data={buildFaqSchema(DEFAULT_FAQS)} />
       <Hero
         companyName={effectiveSettings.companyName}
         servicesCount={services.length > 0 ? services.length : 8}

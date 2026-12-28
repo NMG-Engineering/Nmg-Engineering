@@ -12,7 +12,7 @@ import { getActiveServices } from "@/lib/supabase/queries";
 export const metadata = buildMetadata({
   title: "Services",
   description:
-    "Solar panel supply, solar system installation, solar maintenance, electrical installation, electrical maintenance, and solar water pumping by N.M.G Engineering Solutions Pvt. Ltd.",
+    "Solar panel supply & delivery, hybrid & on-grid solar installation, solar maintenance & AMC, electrical works, solar water pumping, backup power systems, and energy audit services by NMG Engineering Solution Pvt. Ltd.",
   path: "/services",
 });
 

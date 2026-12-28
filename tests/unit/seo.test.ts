@@ -5,9 +5,12 @@ import { SITE_CONFIG } from "@/lib/seo/site";
 import {
   buildArticleSchema,
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildLocalBusinessSchema,
   buildOrganizationSchema,
+  buildProjectItemListSchema,
   buildServiceSchema,
+  buildWebSiteSchema,
 } from "@/lib/seo/structured-data";
 
 describe("Phase 07 Technical SEO & Structured Data", () => {
@@ -27,6 +30,23 @@ describe("Phase 07 Technical SEO & Structured Data", () => {
     const local = buildLocalBusinessSchema();
     expect(local["@type"]).toContain("Electrician");
     expect(local.address.addressLocality).toBe("Lalbandi-07, Sarlahi");
+    expect(local.hasOfferCatalog.itemListElement).toHaveLength(8);
+
+    const site = buildWebSiteSchema();
+    expect(site["@type"]).toBe("WebSite");
+    expect(site.name).toBe("NMG Engineering");
+
+    const faq = buildFaqSchema([
+      { question: "Test question?", answer: "Test answer." },
+    ]);
+    expect(faq["@type"]).toBe("FAQPage");
+    expect(faq.mainEntity).toHaveLength(1);
+
+    const projectList = buildProjectItemListSchema([
+      { slug: "30-kw-hybrid-system-kaudena-hospital", title: "30 KW Hybrid System" },
+    ]);
+    expect(projectList["@type"]).toBe("ItemList");
+    expect(projectList.numberOfItems).toBe(1);
 
     const svc = buildServiceSchema({
       title: "Solar Panel Supply & Delivery",
@@ -51,13 +71,18 @@ describe("Phase 07 Technical SEO & Structured Data", () => {
     expect(art["@type"]).toBe("Article");
   });
 
-  it("generates sitemap with static routes and 6 confirmed services, and robots rules", async () => {
+  it("generates sitemap with static routes, 8 confirmed services, 10 projects, and robots rules", async () => {
     const entries = await sitemap();
     const urls = entries.map((e) => e.url);
     expect(urls).toContain("https://nmgsolutions.org.np");
     expect(urls).toContain("https://nmgsolutions.org.np/request-quotation");
     expect(urls).toContain("https://nmgsolutions.org.np/services/solar-panel-supply");
     expect(urls).toContain("https://nmgsolutions.org.np/services/solar-water-pumping");
+    expect(urls).toContain("https://nmgsolutions.org.np/services/backup-power-systems");
+    expect(urls).toContain("https://nmgsolutions.org.np/services/energy-audit-services");
+    expect(urls).toContain(
+      "https://nmgsolutions.org.np/projects/30-kw-hybrid-system-kaudena-hospital",
+    );
 
     const rb = robots();
     expect(rb.sitemap).toBe("https://nmgsolutions.org.np/sitemap.xml");

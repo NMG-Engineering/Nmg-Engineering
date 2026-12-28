@@ -8,6 +8,7 @@ interface BuildMetadataOptions {
   path?: string;
   noIndex?: boolean;
   imageUrl?: string;
+  keywords?: string[];
 }
 
 export function buildMetadata({
@@ -17,6 +18,7 @@ export function buildMetadata({
   path = "/",
   noIndex = false,
   imageUrl = "/opengraph-image.png",
+  keywords,
 }: BuildMetadataOptions = {}): Metadata {
   const fullTitle =
     absoluteTitle ??
@@ -26,7 +28,7 @@ export function buildMetadata({
 
   const metaDescription =
     description ??
-    `${SITE_CONFIG.legalName} — Solar panel supply, installation, maintenance, electrical works, and solar water pumping in ${SITE_CONFIG.location}.`;
+    `${SITE_CONFIG.legalName} — Solar panel supply, hybrid & on-grid installation, maintenance, electrical works, solar water pumping, backup power, and energy audit services from ${SITE_CONFIG.location} across all 77 districts of Nepal.`;
 
   const canonical = new URL(path, SITE_CONFIG.canonicalUrl).toString();
   const ogImage = imageUrl.startsWith("http")
@@ -36,6 +38,9 @@ export function buildMetadata({
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title ?? fullTitle,
     description: metaDescription,
+    keywords: keywords
+      ? Array.from(new Set([...keywords, ...SITE_CONFIG.keywords]))
+      : [...SITE_CONFIG.keywords],
     alternates: {
       canonical,
     },

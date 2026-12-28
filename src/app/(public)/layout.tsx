@@ -8,6 +8,7 @@ import { PageTransition } from "@/components/ui/page-transition";
 import {
   buildLocalBusinessSchema,
   buildOrganizationSchema,
+  buildWebSiteSchema,
 } from "@/lib/seo/structured-data";
 import { getPublicHomeData } from "@/lib/supabase/queries";
 
@@ -28,7 +29,13 @@ export default async function PublicLayout({
       </a>
       <Preloader />
       <CustomCursor />
-      <JsonLd data={[buildOrganizationSchema(), buildLocalBusinessSchema()]} />
+      <JsonLd
+        data={[
+          buildOrganizationSchema(),
+          buildLocalBusinessSchema(),
+          buildWebSiteSchema(),
+        ]}
+      />
       <SiteHeader shortName={settings.shortName} />
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <PageTransition>{children}</PageTransition>

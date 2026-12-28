@@ -8,9 +8,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { HoverImage } from "@/components/ui/hover-image";
 import { SafeImage } from "@/components/ui/safe-image";
 import { ProjectCardsSkeleton } from "@/components/ui/section-skeletons";
+import { CONFIRMED_PROJECTS } from "@/lib/data/confirmed-projects";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { SITE_CONFIG } from "@/lib/seo/site";
-import { buildBreadcrumbSchema } from "@/lib/seo/structured-data";
+import {
+  buildBreadcrumbSchema,
+  buildProjectItemListSchema,
+} from "@/lib/seo/structured-data";
 import { getActiveProjects } from "@/lib/supabase/queries";
 
 export const metadata = buildMetadata({
@@ -118,10 +122,13 @@ export default function ProjectsPage() {
   return (
     <section className="mx-auto max-w-7xl space-y-8 px-4 py-14 sm:px-6 lg:px-8">
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Projects", path: "/projects" },
-        ])}
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Projects", path: "/projects" },
+          ]),
+          buildProjectItemListSchema(CONFIRMED_PROJECTS),
+        ]}
       />
       <div className="max-w-3xl space-y-3">
         <Badge variant="secondary">Verified Portfolio — {SITE_CONFIG.legalName}</Badge>
